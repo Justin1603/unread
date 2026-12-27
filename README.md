@@ -6,7 +6,7 @@ Track reading sessions, set a realistic weekly schedule and daily goal, celebrat
 
 ## Status
 
-Early development. Product and high-fidelity designs are complete. The public repository currently contains the project specification, implementation plan, and an independent Sarvam API proof of concept. The full app, live API verification, and deployment are still pending.
+Early development. Product and high-fidelity designs are complete. The public repository currently contains the project specification, implementation plan, and an independent Sarvam API proof of concept. The first live recap request succeeded with synthetic data; editorial quality is being refined. Voice/photo live checks, the full app, and deployment are still pending.
 
 ## Project guides
 

@@ -7,5 +7,7 @@
 - Added product, design, engineering and milestone docs.
 - Prepared dependency-free Node API spike for Saaras v4, Document AI parse and Sarvam chat v2 recap using synthetic records.
 - Ran `npm test` (9 passed, 0 failed). Mock calls verify request shape, evidence IDs, stats, OCR ordering, sparse and failure cases. Not live API evidence.
-- **Blocked on live tests:** account key/credits and consented test files. Configure secret locally (not in repo) and confirm the three real calls, latency, output quality and limits. 
+- Live recap request succeeded on the developer's Windows machine with synthetic data (terminal screenshot reviewed). The visible output contained an evidence-referenced attention insight but leaked an internal evidence ID into prose and included an irrelevant self-correction card. Connectivity/structured generation confirmed; editorial quality not yet accepted. No key or private data recorded.
+- Tightened the recap prompt and validation to reject meta commentary, placeholder titles, evidence ID leakage and all-invalid cards; discard invalid optional insights while retaining valid candidates for review. Regression suite: 12 passed, 0 failed. Updated prompt/validator still needs a new live run.
+- **Remaining live checks:** user reruns recap, records latency and evaluates output; then voice and photo with consented original test files, account limits and cost. No real reader validation yet.
 - No live deployment, application UI, authentication, database, user validation or traction yet.

@@ -1,6 +1,6 @@
 # Sarvam API spike — three independent live checks
 
-Status: implementation and offline contract tests only; no live API calls verified. Use [official docs](https://docs.sarvam.ai) to confirm limits/availability for the actual account, pricing and quota before making calls.
+Status: live recap connectivity and structured generation confirmed with synthetic data; output quality iteration pending. Voice and photo live checks are pending. Use [official docs](https://docs.sarvam.ai) to confirm limits/availability for the actual account, pricing and quota before making calls.
 
 | Capability | API | Expected output |
 |---|---|---|
@@ -28,4 +28,4 @@ Windows PowerShell: use `Copy-Item .env.example .env.local`. Store uploads in ig
 - **Personal resonance**: 0 generic motivation; 1 specific but obvious; 2 useful, unexpected connections across genuine patterns.
 - **Shareability**: 0 sensitive or verbose; 1 readable but bland; 2 concise identity/theme and a meaningful insight that can be shared without raw private notes.
 
-Require valid evidence IDs, no unsafe inferred traits or quotes, and reviewer approval; reject fabrication rather than quietly correcting it. No AI output claims are trusted without review. Limit each request and polling; caps/quotas and retention must be determined from live account. App production must cap uploads, validate duration and MIME, use rate limiting, store user-reviewed captures only, separate private and public, and fall back to stats on sparse/failed AI. Spike only: no app UI, no persistence, no actual card exports.
+Require valid evidence IDs, no unsafe inferred traits or quotes, and reviewer approval; reject fabrication rather than quietly correcting it. Evidence IDs belong in internal metadata, not share-card prose. Obvious meta commentary, invalid titles and leaked IDs are filtered: a valid identity and at least one publishable candidate are required, otherwise the CLI falls back to verified stats. Discarded-insight count is debug metadata, never UI copy. Unicode is valid. No AI output claim is trusted without review. Limit each request and polling; caps/quotas and retention must be determined from live account. App production must cap uploads, validate duration and MIME, use rate limiting, store user-reviewed captures only, separate private and public, and fall back to stats on sparse/failed AI. Spike only: no app UI, no persistence, no actual card exports.

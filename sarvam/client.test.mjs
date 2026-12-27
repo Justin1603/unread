@@ -13,6 +13,18 @@ test("recap rejects invented evidence",()=>assert.throws(()=>validate({...valid,
 test("sparse history avoids API calls",async()=>{const result=await generate({recap:()=>{throw Error("should not call")}}, {...fixture,notes:[]});assert.equal(result.status,"insufficient_data");});
 test("model failure falls back to accurate stats",async()=>{const result=await generate({recap:async()=>{throw Error("unavailable")}},fixture);assert.equal(result.status,"ai_unavailable");assert.equal(result.stats.readingMinutes,125);});
 test("valid output requires human review",async()=>{const result=await generate({recap:async()=>valid},fixture);assert.equal(result.status,"review_required");});
+test("bad meta card is discarded without losing valid insights",()=>{
+  const result=validate({...valid,insights:[...valid.insights,{title:":)",description:"Oops, I accidentally included a non-ASCII character.",evidenceIds:["s4","n1"]}]},fixture);
+  assert.equal(result.insights.length,1);assert.equal(result.discardedInsights,1);
+});
+test("internal evidence IDs are forbidden in user-facing copy",()=>{
+  const result=validate({...valid,insights:[...valid.insights,{title:"Attention arc",description:"n2 confirms the phone removal goal.",evidenceIds:["s3","n2"]}]},fixture);
+  assert.equal(result.discardedInsights,1);
+});
+test("no publishable insights returns stats rather than a broken card",async()=>{
+  const result=await generate({recap:async()=>({...valid,insights:[{title:":)",description:"Oops, I accidentally included a non-ASCII character.",evidenceIds:["s4","n1"]}]})},fixture);
+  assert.equal(result.status,"ai_unavailable");assert.equal(result.stats.readingMinutes,125);
+});
 test("JSON request uses correct host, auth, model and schema",async()=>{
   const c=makeClient({key:"TEST_ONLY",fetchImpl:async(url,options)=>{
     assert.equal(url,"https://api.sarvam.ai/v2/chat/completions");assert.equal(options.headers["api-subscription-key"],"TEST_ONLY");assert.equal(options.redirect,"error");
