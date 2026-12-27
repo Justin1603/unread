@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { makeClient, extractText } from "./client.mjs";
+import { makeClient, extractText, SarvamError } from "./client.mjs";
 import { fixture } from "./fixture.mjs";
 import { aggregate, generate, validate } from "./recap.mjs";
 const valid = {identity:{title:"The Routine Builder",description:"You connect easier starts with protected attention.",evidenceIds:["n1","n2"]},
@@ -23,7 +23,14 @@ test("internal evidence IDs are forbidden in user-facing copy",()=>{
 });
 test("no publishable insights returns stats rather than a broken card",async()=>{
   const result=await generate({recap:async()=>({...valid,insights:[{title:":)",description:"Oops, I accidentally included a non-ASCII character.",evidenceIds:["s4","n1"]}]})},fixture);
-  assert.equal(result.status,"ai_unavailable");assert.equal(result.stats.readingMinutes,125);
+  assert.equal(result.status,"ai_unavailable");assert.equal(result.stats.readingMinutes,125);assert.equal(result.diagnostic.code,"no_publishable_insights");
+});
+test("safe diagnostics distinguish invalid identity from provider HTTP error",async()=>{
+  const bad=await generate({recap:async()=>({...valid,identity:{...valid.identity,evidenceIds:["wrong","n2"]}})},fixture);
+  assert.deepEqual(bad.diagnostic,{code:"invalid_identity",reason:"unknown_evidence_id"});
+  const unavailable=await generate({recap:async()=>{throw new SarvamError("secret must not appear",429)}},fixture);
+  assert.deepEqual(unavailable.diagnostic,{code:"provider_http_error",httpStatus:429});
+  assert.ok(!JSON.stringify(unavailable).includes("secret must not appear"));
 });
 test("JSON request uses correct host, auth, model and schema",async()=>{
   const c=makeClient({key:"TEST_ONLY",fetchImpl:async(url,options)=>{

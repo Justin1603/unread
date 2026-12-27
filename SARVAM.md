@@ -22,6 +22,8 @@ npm run sarvam:photo -- ./private-samples/page.png en-IN
 
 Windows PowerShell: use `Copy-Item .env.example .env.local`. Store uploads in ignored private-samples/; outputs are printed to local terminal only. Live commands intentionally send the specified sample to Sarvam; don't use someone else's private data or protected excerpts for testing. Recap uses fictional records only. Voice must be <=30 seconds (provider limit); live CLI checks file type and size, not duration. OCR polls a finite number of times; partial results flag need for review, failed/timeout results do not save anything.
 
+If recap falls back to `ai_unavailable`, inspect its `diagnostic` object. It distinguishes provider HTTP errors and timeouts from invalid identity/insight data and unexpected errors. Run `npm run sarvam:recap -- --debug` only to inspect the raw model response for the built-in fictional fixture; it does not print request credentials. Production must never log raw real user data or display diagnostic metadata on a share card. Each debug run still makes one live request.
+
 ### Quality rubric (score each 0–2, record outcomes)
 
 - **Faithfulness**: 0 invented facts; 1 meaningful but weak or broad evidence; 2 all claims trace to evidence, exact numbers computed from sessions.
