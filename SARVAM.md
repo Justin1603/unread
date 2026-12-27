@@ -24,6 +24,8 @@ Windows PowerShell: use `Copy-Item .env.example .env.local`. Store uploads in ig
 
 If recap falls back to `ai_unavailable`, inspect its `diagnostic` object. It distinguishes provider HTTP errors and timeouts from invalid identity/insight data and unexpected errors. Run `npm run sarvam:recap -- --debug` only to inspect the raw model response for the built-in fictional fixture; it does not print request credentials. Production must never log raw real user data or display diagnostic metadata on a share card. Each debug run still makes one live request.
 
+Editorial quality: target titles of 60 characters or fewer, descriptions of 180 or fewer. Bounded longer copy is kept whole as a candidate for review, with `editorialWarnings`; hard caps are 120/480. It must be revised or explicitly approved for fit before generating a share card. Evidence validation and metadata checks still apply; do not silently truncate or assume evidence IDs prove faithfulness.
+
 ### Quality rubric (score each 0–2, record outcomes)
 
 - **Faithfulness**: 0 invented facts; 1 meaningful but weak or broad evidence; 2 all claims trace to evidence, exact numbers computed from sessions.

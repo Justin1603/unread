@@ -32,6 +32,17 @@ test("safe diagnostics distinguish invalid identity from provider HTTP error",as
   assert.deepEqual(unavailable.diagnostic,{code:"provider_http_error",httpStatus:429});
   assert.ok(!JSON.stringify(unavailable).includes("secret must not appear"));
 });
+test("over-target but bounded copy is kept for editorial review",()=>{
+  const description="Your reading notes connect making it easier to begin with protecting your attention. You also reflected on calm routines that are easier to maintain when you prepare the space in advance, suggesting a recurring interest in reducing friction.";
+  const result=validate({...valid,insights:[{...valid.insights[0],description}]},fixture);
+  assert.equal(result.status,"review_required");assert.equal(result.insights[0].description,description);
+  assert.deepEqual(result.editorialWarnings,[{card:"insight_1",field:"description",characters:description.length,target:180}]);
+});
+test("long copy does not bypass evidence leaks or hard caps",()=>{
+  const description="Your reading reflections connect consistent routines with attention. ".repeat(4)+" n2 confirms the focus goal.";
+  assert.equal(validate({...valid,insights:[...valid.insights,{...valid.insights[0],description}]},fixture).discardedInsights,1);
+  assert.equal(validate({...valid,insights:[...valid.insights,{...valid.insights[0],description:"Long reading reflection. ".repeat(30)}]},fixture).discardedInsights,1);
+});
 test("JSON request uses correct host, auth, model and schema",async()=>{
   const c=makeClient({key:"TEST_ONLY",fetchImpl:async(url,options)=>{
     assert.equal(url,"https://api.sarvam.ai/v2/chat/completions");assert.equal(options.headers["api-subscription-key"],"TEST_ONLY");assert.equal(options.redirect,"error");
