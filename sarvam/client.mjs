@@ -54,10 +54,10 @@ export function makeClient({key = process.env.SARVAM_API_KEY, fetchImpl = fetch,
       }
       throw new SarvamError("Photo timeout; check the job in your account or skip");
     },
-    async recap(messages, schema) {
+    async recap(messages) {
       const res = await request("/v2/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         model:"sarvam-105b", messages, max_tokens:1600, stream:false,
-        response_format:{type:"json_schema",json_schema:{name:"unread_recap",strict:true,schema}}
+        response_format:{type:"json_object"}
       })});
       const content = res.choices?.[0]?.message?.content;
       if (typeof content!=="string") throw new SarvamError("No recap content");

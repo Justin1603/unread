@@ -43,12 +43,27 @@ test("long copy does not bypass evidence leaks or hard caps",()=>{
   assert.equal(validate({...valid,insights:[...valid.insights,{...valid.insights[0],description}]},fixture).discardedInsights,1);
   assert.equal(validate({...valid,insights:[...valid.insights,{...valid.insights[0],description:"Long reading reflection. ".repeat(30)}]},fixture).discardedInsights,1);
 });
-test("JSON request uses correct host, auth, model and schema",async()=>{
+test("JSON request uses correct host, auth, model and JSON mode",async()=>{
   const c=makeClient({key:"TEST_ONLY",fetchImpl:async(url,options)=>{
     assert.equal(url,"https://api.sarvam.ai/v2/chat/completions");assert.equal(options.headers["api-subscription-key"],"TEST_ONLY");assert.equal(options.redirect,"error");
-    const b=JSON.parse(options.body); assert.equal(b.model,"sarvam-105b");assert.equal(b.response_format.type,"json_schema");
+    const b=JSON.parse(options.body); assert.equal(b.model,"sarvam-105b");assert.deepEqual(b.response_format,{type:"json_object"});
     return Response.json({choices:[{message:{content:JSON.stringify(valid)}}]});
   }}); assert.equal((await generate(c,fixture)).status,"review_required");
+});
+test("recap rejects the copied instructions seen in the live response",async()=>{
+  const result=await generate({recap:async()=>({...valid,identity:{title:"The Curious Explorer",description:"You are a playful, non-clinical identity.",evidenceIds:["n1","n2","n3"]}})},fixture);
+  assert.deepEqual(result.diagnostic,{code:"invalid_identity",reason:"description_prompt_echo"});
+  const insights=await generate({recap:async()=>({...valid,insights:[{title:"Attention as a Ritual",description:"One or two surprising, distinct insights based on their real records.",evidenceIds:["n2","n3"]}]})},fixture);
+  assert.deepEqual(insights.diagnostic,{code:"no_publishable_insights",reasons:["description_prompt_echo"]});
+});
+test("recap rejects unsupported pace labels",async()=>{
+  const result=await generate({recap:async()=>({...valid,identity:{...valid.identity,title:"The Curious Slow-Reader"}})},fixture);
+  assert.deepEqual(result.diagnostic,{code:"invalid_identity",reason:"title_unsupported_pace_label"});
+});
+test("recap rejects duplicate descriptions and headings",()=>{
+  const result=validate({...valid,insights:[...valid.insights,{...valid.insights[0],title:"A Morning Habit",description:valid.insights[0].description.toUpperCase()},{...valid.insights[0],description:"Your reading sessions take place before the rest of your day."}]},fixture);
+  assert.equal(result.insights.length,1);
+  assert.equal(result.discardedInsights,2);
 });
 test("missing key fails closed",()=>assert.throws(()=>makeClient({key:""}),/SARVAM_API_KEY/));
 test("OCR block ordering",()=>assert.deepEqual(extractText({documents:[{pages:[{page_num:1,blocks:[{text:"second",reading_order:2},{text:"first",reading_order:1}]}]}]}),{text:"first\nsecond",partial:false,needsReview:true}));
