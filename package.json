@@ -1,0 +1,13 @@
+{
+  "name": "unread",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test sarvam/*.test.mjs",
+    "sarvam:recap": "node --env-file-if-exists=.env.local sarvam/cli.mjs recap",
+    "sarvam:voice": "node --env-file-if-exists=.env.local sarvam/cli.mjs voice",
+    "sarvam:photo": "node --env-file-if-exists=.env.local sarvam/cli.mjs photo"
+  }
+}

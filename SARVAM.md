@@ -1,0 +1,31 @@
+# Sarvam API spike — three independent live checks
+
+Status: implementation and offline contract tests only; no live API calls verified. Use [official docs](https://docs.sarvam.ai) to confirm limits/availability for the actual account, pricing and quota before making calls.
+
+| Capability | API | Expected output |
+|---|---|---|
+| Voice reflection | [REST speech-to-text](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe), model saaras:v4, transcribe, max 30 sec | Editable transcript, original meaning preserved |
+| Photo highlight | [Document AI parse](https://docs.sarvam.ai/api-reference/doc-ai/job/parse) then status and [results](https://docs.sarvam.ai/api-reference/doc-ai/job/results) | Text blocks in reading order; review and trim to selected passage |
+| Monthly Wrapped | [Chat v2](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2), sarvam-105b | Short JSON insights with valid evidence IDs and cautious identity |
+
+Authentication: api-subscription-key header, server only. Never commit a filled .env file. Obtain the key from Sarvam's dashboard and place it in .env.local via the user's editor or approved secret store. Do not share the key in chat. Node 22+ required.
+
+```sh
+cp .env.example .env.local
+# Open .env.local locally and fill SARVAM_API_KEY.
+npm test
+npm run sarvam:recap
+# Supply your own consented <=30-second voice clip and a safe original or public-domain page photo.
+npm run sarvam:voice -- ./private-samples/voice.wav en-IN
+npm run sarvam:photo -- ./private-samples/page.png en-IN
+```
+
+Windows PowerShell: use `Copy-Item .env.example .env.local`. Store uploads in ignored private-samples/; outputs are printed to local terminal only. Live commands intentionally send the specified sample to Sarvam; don't use someone else's private data or protected excerpts for testing. Recap uses fictional records only. Voice must be <=30 seconds (provider limit); live CLI checks file type and size, not duration. OCR polls a finite number of times; partial results flag need for review, failed/timeout results do not save anything.
+
+### Quality rubric (score each 0–2, record outcomes)
+
+- **Faithfulness**: 0 invented facts; 1 meaningful but weak or broad evidence; 2 all claims trace to evidence, exact numbers computed from sessions.
+- **Personal resonance**: 0 generic motivation; 1 specific but obvious; 2 useful, unexpected connections across genuine patterns.
+- **Shareability**: 0 sensitive or verbose; 1 readable but bland; 2 concise identity/theme and a meaningful insight that can be shared without raw private notes.
+
+Require valid evidence IDs, no unsafe inferred traits or quotes, and reviewer approval; reject fabrication rather than quietly correcting it. No AI output claims are trusted without review. Limit each request and polling; caps/quotas and retention must be determined from live account. App production must cap uploads, validate duration and MIME, use rate limiting, store user-reviewed captures only, separate private and public, and fall back to stats on sparse/failed AI. Spike only: no app UI, no persistence, no actual card exports.
