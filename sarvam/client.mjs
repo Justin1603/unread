@@ -3,13 +3,19 @@ import { basename, extname } from "node:path";
 import { randomUUID } from "node:crypto";
 
 const API = "https://api.sarvam.ai";
+const recapCard = {type:"object",additionalProperties:false,required:["title","description","evidenceIds"],properties:{
+  title:{type:"string"},description:{type:"string"},evidenceIds:{type:"array",items:{type:"string"}}
+}};
+const recapSchema = {type:"object",additionalProperties:false,required:["identity","insights"],properties:{
+  identity:recapCard,insights:{type:"array",items:recapCard,minItems:1,maxItems:3}
+}};
 const MIME = {
   ".wav":"audio/wav", ".mp3":"audio/mpeg", ".m4a":"audio/mp4", ".mp4":"audio/mp4",
   ".ogg":"audio/ogg", ".webm":"audio/webm", ".flac":"audio/flac",
   ".jpg":"image/jpeg", ".jpeg":"image/jpeg", ".png":"image/png"
 };
 export class SarvamError extends Error {
-  constructor(message, status) { super(message); this.name = "SarvamError"; this.status = status; }
+  constructor(message, status, code) { super(message); this.name = "SarvamError"; this.status = status; this.code=code; }
 }
 export function makeClient({key = process.env.SARVAM_API_KEY, fetchImpl = fetch,
   timeout = 30000, sleep = ms => new Promise(r => setTimeout(r, ms))} = {}) {
@@ -21,7 +27,7 @@ export function makeClient({key = process.env.SARVAM_API_KEY, fetchImpl = fetch,
       signal:AbortSignal.timeout(timeout), redirect:"error"
     });
     if (!response.ok) throw new SarvamError("Sarvam request failed (HTTP " + response.status + ")", response.status);
-    return response.json();
+    try { return await response.json(); } catch { throw new SarvamError("Invalid provider response envelope",undefined,"invalid_provider_envelope"); }
   }
   async function upload(path, file, fields, kind, headers={}) {
     const type = MIME[extname(file).toLowerCase()];
@@ -54,14 +60,25 @@ export function makeClient({key = process.env.SARVAM_API_KEY, fetchImpl = fetch,
       }
       throw new SarvamError("Photo timeout; check the job in your account or skip");
     },
-    async recap(messages) {
+    async recap(messages, {onDiagnostic}={}) {
       const res = await request("/v2/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        model:"sarvam-105b", messages, max_tokens:1600, stream:false,
-        response_format:{type:"json_object"}
+        model:"sarvam-105b", messages, max_tokens:2400, stream:false,
+        response_format:{type:"json_schema",json_schema:{name:"unread_recap",strict:true,schema:recapSchema}}
       })});
-      const content = res.choices?.[0]?.message?.content;
-      if (typeof content!=="string") throw new SarvamError("No recap content");
-      try { return JSON.parse(content); } catch { throw new SarvamError("Recap did not return valid JSON"); }
+      const choice=res?.choices?.[0];
+      const content=choice?.message?.content;
+      const finish=choice?.finish_reason;
+      const finishReason=["stop","length","content_filter","tool_calls"].includes(finish)?finish:"unknown";
+      const details={finishReason,contentType:content===null?"null":Array.isArray(content)?"array":typeof content,
+        contentCharacters:typeof content==="string"?content.length:0};
+      if (onDiagnostic) onDiagnostic(details);
+      if (!choice) throw new SarvamError("Recap response has no choice",undefined,"missing_choice");
+      if (finishReason==="length") throw new SarvamError("Recap output reached the token limit",undefined,"output_truncated");
+      if (typeof content!=="string" || !content.trim()) throw new SarvamError("No recap content",undefined,"missing_recap_content");
+      // Accept an exact JSON code fence, but never extract arbitrary fragments or repair truncated JSON.
+      const trimmed=content.trim();
+      const fenced=trimmed.match(/^```(?:json)?\s*\n([\s\S]*?)\n```$/i);
+      try { return JSON.parse(fenced?fenced[1]:trimmed); } catch { throw new SarvamError("Recap did not return valid JSON",undefined,"invalid_model_json"); }
     }
   };
 }

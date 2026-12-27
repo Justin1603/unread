@@ -84,7 +84,7 @@ export async function generate(client,data) {
     const diagnostic=error instanceof RecapValidationError ? {code:error.code,...error.detail}
       : error?.name==="TimeoutError" || error?.name==="AbortError" ? {code:"request_timeout"}
       : error?.name==="SarvamError" && Number.isInteger(error.status) ? {code:"provider_http_error",httpStatus:error.status}
-      : error?.name==="SarvamError" ? {code:"provider_response_invalid"}
+      : error?.name==="SarvamError" ? {code:["invalid_provider_envelope","missing_choice","output_truncated","missing_recap_content","invalid_model_json"].includes(error.code)?error.code:"provider_response_invalid"}
       : {code:"network_or_unexpected_error"};
     return {stats:prepared.stats,status:"ai_unavailable",diagnostic};
   }

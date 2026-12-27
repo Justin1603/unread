@@ -43,10 +43,10 @@ test("long copy does not bypass evidence leaks or hard caps",()=>{
   assert.equal(validate({...valid,insights:[...valid.insights,{...valid.insights[0],description}]},fixture).discardedInsights,1);
   assert.equal(validate({...valid,insights:[...valid.insights,{...valid.insights[0],description:"Long reading reflection. ".repeat(30)}]},fixture).discardedInsights,1);
 });
-test("JSON request uses correct host, auth, model and JSON mode",async()=>{
+test("JSON request uses correct host, auth, model and strict schema",async()=>{
   const c=makeClient({key:"TEST_ONLY",fetchImpl:async(url,options)=>{
     assert.equal(url,"https://api.sarvam.ai/v2/chat/completions");assert.equal(options.headers["api-subscription-key"],"TEST_ONLY");assert.equal(options.redirect,"error");
-    const b=JSON.parse(options.body); assert.equal(b.model,"sarvam-105b");assert.deepEqual(b.response_format,{type:"json_object"});
+    const b=JSON.parse(options.body); assert.equal(b.model,"sarvam-105b");assert.equal(b.response_format.type,"json_schema");assert.equal(b.response_format.json_schema.strict,true);assert.equal(b.max_tokens,2400);
     return Response.json({choices:[{message:{content:JSON.stringify(valid)}}]});
   }}); assert.equal((await generate(c,fixture)).status,"review_required");
 });
@@ -82,4 +82,29 @@ test("voice multipart and photo polling use documented endpoints",async()=>{
     assert.equal((await c.photo(photo)).text,"An original sample.");
     assert.equal(calls.length,4);
   } finally {await rm(dir,{recursive:true,force:true});}
+});
+
+test("model response metadata is available before parsing, with no raw text or secrets",async()=>{
+  let details;
+  const c=makeClient({key:"TEST_ONLY",fetchImpl:async()=>Response.json({choices:[{finish_reason:"stop",message:{content:"not json",reasoning_content:"never log me"}}]})});
+  const result=await generate({recap:messages=>c.recap(messages,{onDiagnostic:m=>{details=m;}})},fixture);
+  assert.deepEqual(details,{finishReason:"stop",contentType:"string",contentCharacters:8});
+  assert.deepEqual(result.diagnostic,{code:"invalid_model_json"});
+});
+test("truncated and missing provider output have separate diagnostic codes",async()=>{
+  for (const [payload,code] of [
+    [{choices:[{finish_reason:"length",message:{content:"{"}}]},"output_truncated"],
+    [{choices:[{finish_reason:"stop",message:{content:null}}]},"missing_recap_content"],
+    [{choices:[]},"missing_choice"]]) {
+    const c=makeClient({key:"TEST_ONLY",fetchImpl:async()=>Response.json(payload)});
+    assert.equal((await generate(c,fixture)).diagnostic.code,code);
+  }
+});
+test("accepts a complete JSON fence but not arbitrary or truncated text",async()=>{
+  const c=makeClient({key:"TEST_ONLY",fetchImpl:async()=>Response.json({choices:[{message:{content:"```json\n"+JSON.stringify(valid)+"\n```"}}]})});
+  assert.equal((await generate(c,fixture)).status,"review_required");
+});
+test("non-JSON provider envelope yields an explicit diagnostic",async()=>{
+  const c=makeClient({key:"TEST_ONLY",fetchImpl:async()=>new Response("not json")});
+  assert.equal((await generate(c,fixture)).diagnostic.code,"invalid_provider_envelope");
 });
