@@ -3,3 +3,8 @@
 
 /* Compact home layout while retaining scroll space above the fixed navigation. */
 .welcome + section{margin-top:20px}.today{padding:18px}.today .track{margin:14px 0 8px}.today .primary{margin-top:14px}.today ~ section{margin-top:22px}.today ~ section .section-title{margin-bottom:12px}.today ~ section .caption{margin-top:8px}.outline{border:1px solid #555;border-radius:999px;min-height:54px;width:100%;padding:0 22px;font-weight:650;background:#1a1a1a;color:#fff}
+
+.page-book{margin:30px 0}.pages-screen form label{display:block;margin:22px 0 8px;font-weight:600}.page-summary{display:flex;gap:40px;background:#1a1a1a;border-radius:22px;padding:20px;margin:24px 0}.page-summary div{display:grid;gap:8px}.page-summary span{color:#a3a3a3;font-size:13px}.page-summary strong{font-size:22px}.page-skip{margin-top:12px}.page-result{margin-top:18px;color:#fff}
+
+/* Compact page logging, aligned with the mobile design. */
+.pages-screen h1{font-size:28px;line-height:1.1}.page-book{margin:20px 0}.pages-screen form label{margin:12px 0 6px}.page-summary{padding:16px;margin:14px 0}.pages-screen .primary{background:#f5f5f5;color:#111}

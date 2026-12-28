@@ -1,4 +1,4 @@
-﻿export const sessionsKey = 'unread-demo-sessions-v1';
+export const sessionsKey = 'unread-demo-sessions-v1';
 export const activeKey = 'unread-demo-active-v1';
 export const dailyTarget = 20;
 export function elapsedSeconds(accumulated, startedAt, now) {
@@ -22,7 +22,49 @@ export function finishTimer(storage, active, now) {
   const loaded = loadSessions(storage);
   if (loaded.error) return { ok: false, sessions: loaded.sessions };
   const existing = loaded.sessions.find(s => s.id === active.id);
-  const record = existing ?? { id: active.id, day: localDay(new Date(now)), seconds: elapsedSeconds(active.accumulated, active.startedAt, now), book: active.book };
+  const record = existing ?? { id: active.id, day: localDay(new Date(now)), seconds: elapsedSeconds(active.accumulated, active.startedAt, now), book: active.book, pageStatus: 'pending' };
   const sessions = existing ? loaded.sessions : [...loaded.sessions, record];
   try { storage.setItem(sessionsKey, JSON.stringify(sessions)); storage.removeItem(activeKey); return { ok: true, sessions, record }; } catch { return { ok: false, sessions, record }; }
+}
+
+export function pendingPageSession(sessions) { return sessions.find(s => s.pageStatus === 'pending') ?? null; }
+export const pageDraftKey = id => `unread-demo-page-draft-v1:${id}`;
+export function loadPageDraft(storage, id) {
+  if (!id) return { current: '', previous: '', error: false };
+  try {
+    const raw = storage.getItem(pageDraftKey(id));
+    if (raw === null) return { current: '', previous: '', error: false };
+    const draft = JSON.parse(raw);
+    if (draft.id !== id || typeof draft.current !== 'string' || typeof draft.previous !== 'string') throw Error();
+    return { current: draft.current, previous: draft.previous, error: false };
+  } catch { return { current: '', previous: '', error: true }; }
+}
+export function savePageDraft(storage, id, current, previous) {
+  try { storage.setItem(pageDraftKey(id), JSON.stringify({ id, current, previous })); return true; } catch { return false; }
+}
+export function validatePages(currentText, previousText) {
+  const parse = value => /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : null;
+  const current = parse(currentText), previous = previousText === '' ? null : parse(previousText);
+  const currentInvalid = current === null, previousInvalid = previousText !== '' && previous === null;
+  if (currentInvalid || previousInvalid) return { error: 'Enter whole, nonnegative page numbers. Current page is required.', currentInvalid, previousInvalid };
+  if (previous !== null && previous > current) return { error: 'Previous page cannot be greater than current page.', currentInvalid: true, previousInvalid: true };
+  return { pages: previous === null ? { current } : { current, previous } };
+}
+export function savePages(storage, id, currentText, previousText, skip = false) {
+  const loaded = loadSessions(storage);
+  if (loaded.error) return { ok: false, error: 'Could not read local sessions. Try again.' };
+  const index = loaded.sessions.findIndex(s => s.id === id);
+  if (index < 0) return { ok: false, error: 'This session could not be found on this device.' };
+  const record = loaded.sessions[index];
+  if (record.pageStatus !== 'pending') return { ok: true, sessions: loaded.sessions, record };
+  let pages;
+  if (!skip) {
+    const validation = validatePages(currentText, previousText);
+    if (validation.error) return { ok: false, ...validation };
+    pages = validation.pages;
+  }
+  const updated = { ...record, pageStatus: skip ? 'skipped' : 'logged', ...(pages ? { pages } : {}) };
+  const sessions = loaded.sessions.map((s, i) => i === index ? updated : s);
+  try { storage.setItem(sessionsKey, JSON.stringify(sessions)); return { ok: true, sessions, record: updated }; }
+  catch { return { ok: false, error: 'Could not save page progress on this device. Try again or skip.' }; }
 }

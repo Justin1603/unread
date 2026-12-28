@@ -69,3 +69,20 @@ The following entries record the state at the time; later entries supersede earl
 - Only server-timer records are modeled. Imported and demo data are not migrated, given invented timestamps, or made reward-eligible. Reward eligibility, XP, streaks, cross-midnight allocation, sign-in, and live database integration remain unimplemented.
 - Offline verification: `npm.cmd test` passed all 35 tests, including five session-model tests and the existing demo and Sarvam tests. `npm.cmd run build -- --configLoader native` passed. These checks do not verify authentication, database transactions, the schema on a Convex deployment, or a browser/phone flow. No network, deployment, account configuration, commit, or push was performed.
 - Additional local verification: standalone TypeScript check of convex/schema.ts passed; npm.cmd test passed 35 tests and the normal Pages-base build passed outside the sandbox. The schema and transactions remain unverified against a live Convex deployment.
+
+## 2026-12-28 - local page logging
+
+- Added an optional page step after a locally saved timer. It records current and optional previous page for that session only; no book identity is inferred from a title. Pending steps return after reload, and skip and retries preserve the saved session. Page counts do not award XP.
+- Offline tests: 39 passed, including page validation, skip, reload, old records and storage failures. `npm.cmd run build -- --configLoader native` passed. Browser and physical phone inspection were not performed for this change. Browser storage can be cleared, and multi-tab coordination remains unverified. No network, deployment, account configuration, commit or push was performed.
+
+- Additional verification: normal `npm.cmd test` passed all 39 tests and the normal Pages-base build passed. A local Chrome incognito 390x844 emulation checked page-step reload, invalid ordering, a 30/20 save, skip and reload; stored records were distinct and test data was discarded. Skip required scrolling. A physical phone test and multi-tab coordination remain pending.
+
+## 2026-12-28 - page draft and validation review fixes
+
+- Page inputs now restore from a session-specific local draft; draft read and write failures are shown. Completed session records remain unchanged on retries. Validation identifies affected inputs, links the error to them, and focuses the first affected input.
+- Offline verification: `npm.cmd test` passed 43 tests, including draft recovery, stale drafts, storage failures and validation. `npm.cmd run build -- --configLoader native` passed. This revision has not been checked in a browser or on a physical phone; multi-tab coordination remains unverified.
+
+## 2026-12-28 - page logging follow-up QA
+
+- Normal npm.cmd test passed 43 tests and npm.cmd run build -- --base=/unread/ succeeded. In Chrome incognito at an emulated 390x844 viewport, an unfinished page draft (10 and 20) survived reload; invalid ordering showed an error and focused the current-page field. Correcting to 30 and 20 showed 10 pages and saved the summary. Synthetic data was discarded.
+- Compacted the page step and matched the white Continue and outlined Skip controls to the Figma direction; both are visible before validation at this viewport. Earlier QA covered skip and separate same-title records. Physical phone, screen reader, and multi-tab behavior remain unverified. The published demo remains local-only with no auth or sync.
