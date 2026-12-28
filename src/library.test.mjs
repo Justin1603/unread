@@ -37,10 +37,11 @@ test('library read errors retain known books until a successful retry', () => {
   assert.equal(failed.error, true);
   assert.deepEqual(libraryReadState(failed, {books:[book('2')], error:false}), {books:[book('2')], error:false});
 });
-test('library status controls use pressed buttons and title edits clear selection', () => {
+test('library status controls use pressed buttons and picker changes resolve explicit identity', () => {
   const source = readFileSync(new URL('./main.tsx', import.meta.url), 'utf8');
   assert.match(source, /aria-pressed=\{libraryTab === value\}/);
   assert.doesNotMatch(source, /role="tab(?:list)?"/);
-  assert.match(source, /setBook\(e\.target\.value\); setSelectedBookId\(undefined\)/);
+  assert.match(source, /setSelectedBookId\(choice\?\.localId\?\?/);
   assert.match(source, /Retry library/);
 });
+

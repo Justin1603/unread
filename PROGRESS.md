@@ -130,3 +130,11 @@ The following entries record the state at the time; later entries supersede earl
 - Offline tests: 56 passed, Pages-base TypeScript and Vite build passed. Physical phone verification and cloud backend remain pending.
 
 - Published source commit `2b392a7` and Pages commit `cd1a7d0`. Reloaded the public URL in a browser and confirmed the guest onboarding, visible skip button, weekday and duration controls, and optional book fields. Interactive onboarding and physical phone tests are still pending.
+
+## 2026-12-28 — compact book discovery
+
+- Replaced manual title entry in onboarding, reading setup and Library add with a reusable cover-led catalogue picker. Four covers per typical phone row, three on narrow screens and five on wide screens; selection collapses to a compact preview. The catalogue uses Open Library public search and cover endpoints; starter works and cover IDs verified from the catalogue, with search debounce, cancellation, limit, caching and fallback. Direct public keyless metadata requests are an exception to the server-only rule for credentialed services.
+- Catalogue identity and author/cover metadata persist through guest preferences, library, active timer and completed sessions. Starting a selected book creates or reuses its library entry; identical manual titles are not automatically merged. Legacy records remain valid.
+- Live catalogue HTTP/CORS response confirmed independently; full physical-phone interaction remains pending. Offline suite and production build verified below.
+
+- 61 offline tests passed; TypeScript and Pages-base Vite build passed.

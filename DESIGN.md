@@ -43,3 +43,5 @@ Session cards use a book-cover-led visual, oversized independent metrics, option
 
 Book cover thumbnails are illustrative in the current high-fi; replace with authorized catalogue cover assets and a fallback. High-fi prototype connections are not fully rewired or end-to-end tested. Final logo/asset licensing remains open.
 
+
+Catalogue picker: shared cover-led search on guest onboarding, session setup, and library add. Compact four-column grid on typical phones, three narrow, five at 480px; two-line title, small author, accessible full title, selected-book preview with Change. Manual title only as fallback.

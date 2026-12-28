@@ -1,4 +1,5 @@
 // Browser-local guest preferences. No identity, email, token or network call.
+import {validChoice} from './catalogue.mjs';
 export const guestKey = 'unread-guest-plan-v1';
 export const goalOptions = [5,10,15,20,30,45,60];
 export const defaultPlan = { days: [1,2,3,4,5,6,0], dailyMinutes:20, annualBooks:null, book:'' };
@@ -13,7 +14,7 @@ export function validPlan(plan) {
     plan.days.every(n=>Number.isInteger(n)&&n>=0&&n<=6) && new Set(plan.days).size===plan.days.length &&
     goalOptions.includes(plan.dailyMinutes) &&
     (plan.annualBooks===null || Number.isInteger(plan.annualBooks)&&plan.annualBooks>=1&&plan.annualBooks<=365) &&
-    typeof plan.book==='string' && plan.book.length<=120;
+    typeof plan.book==='string' && plan.book.length<=120 && (plan.bookChoice===undefined || validChoice(plan.bookChoice) && plan.bookChoice.title===plan.book);
 }
 const validEntry = entry => !!entry && typeof entry.effectiveDay==='string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.effectiveDay) && validPlan(entry.plan);
 export function readGuest(storage) {

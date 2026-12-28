@@ -6,7 +6,7 @@ Track reading sessions, set a realistic weekly schedule and daily goal, celebrat
 
 ## Status
 
-Early development. Product and high-fidelity designs are complete. The project includes specifications, an independent Sarvam API proof of concept, and a local-only reading demo. The first live recap request succeeded with synthetic data; editorial quality is being refined. Voice/photo live checks and the full app are still pending. A static demo is published on GitHub Pages.
+Early development. Product and high-fidelity designs are complete. The project includes specifications, an independent Sarvam API proof of concept, and a browser-local reading demo. The first live recap request succeeded with synthetic data; editorial quality is being refined. Voice/photo live checks and the full app are still pending. A static demo is published on GitHub Pages.
 
 ## Project guides
 
@@ -29,13 +29,13 @@ See [SARVAM.md](SARVAM.md) to configure a local API key and run the three live c
 
 ## Local reading demo
 
-The React demo is local-only: it has no Google sign-in, Convex backend, cloud sync, XP, scheduled streaks, or book search. After finishing, you can log a current page and optional previous page, or skip. Page records belong to that session and are not merged by title. Finished sessions are stored in this browser when local storage is available; clearing browser data removes them. An active timer is restored after reload when browser storage works. Running time includes time while the page is closed or backgrounded; paused time is excluded. The timer uses the device clock, so changing that clock can affect the result. A storage error is shown instead of a saved confirmation. Do not use it for private reading data on a shared device.
+The React demo is local-only: it has no Google sign-in, Convex backend, cloud sync, XP, scheduled streaks, or cloud book sync. After finishing, you can log a current page and optional previous page, or skip. Page records belong to that session and are not merged by title. Finished sessions are stored in this browser when local storage is available; clearing browser data removes them. An active timer is restored after reload when browser storage works. Running time includes time while the page is closed or backgrounded; paused time is excluded. The timer uses the device clock, so changing that clock can affect the result. A storage error is shown instead of a saved confirmation. Do not use it for private reading data on a shared device.
 
 Requirements: Node.js 22 or newer and npm. Run `npm install`, then `npm run dev` to open the local app. Run `npm run build` to type-check and build it. On Windows PowerShell where `npm` scripts are blocked, use `npm.cmd` instead. The React, React DOM, TypeScript, Vite, and React type package versions are declared in package.json. `npm.cmd test` runs the offline Sarvam, local app and Convex configuration tests; it requires the installed project dependencies.
 
 Guest onboarding is optional and has a prominent skip action. Choose planned weekdays, a daily reading goal, an optional annual book goal, and an optional first book title. Preferences are stored browser-locally; changes to an existing plan are effective the next local day. Defaults on skip are 20 minutes and all seven days, with no annual target. Current session goals remain independent. XP, scheduled streak calculation, annual completion tracking and cloud sync are still unavailable. Local storage can be cleared by the browser and is not suitable for sensitive data. Multi-tab use and device clock changes are not coordinated.
 
-The hackathon app has no Google sign-in or registration requirement. A real cloud-backed guest release still needs a Convex project, secure anonymous ownership, server functions, a book catalogue and server-owned session and reward rules. No credentials belong in the browser bundle. These integrations have not been configured or tested.
+The hackathon app has no Google sign-in or registration requirement. A real cloud-backed guest release still needs a Convex project, secure anonymous ownership, server functions, server-owned session and reward rules. No credentials belong in the browser bundle. These integrations have not been configured or tested.
 
 
 ## GitHub Pages status
@@ -48,5 +48,7 @@ The GitHub Actions workflow has not run; publication used the manually built bra
 
 Vite loads frontend environment files from the separate `frontend-env` directory rather than the root `.env.local`, which is reserved for server-side tools. Do not place credentials in frontend files.
 
-The local Library lets you manually add a title and optional author to Reading or Up next, move books between all three statuses, and continue a Reading book. Each book has its own ID, so identical titles remain separate. A card shows the most recently saved page from sessions linked to that ID; older title-only sessions are not linked, and skipping pages does not change it. Finishing a book is manual and awards no XP. There is no catalogue or search. Library, sessions, timers and page drafts stay in this browser; storage errors are shown. Concurrent tabs are not coordinated and may overwrite one another, so use one tab.
+The local Library lets you select a catalogue book or add a fallback title to Reading or Up next, move books between all three statuses, and continue a Reading book. Each book has its own ID, so identical titles remain separate. A card shows the most recently saved page from sessions linked to that ID; older title-only sessions are not linked, and skipping pages does not change it. Finishing a book is manual and awards no XP. The reusable compact book picker now searches Open Library by title or author; manual entry remains a fallback. Library, sessions, timers and page drafts stay in this browser; storage errors are shown. Concurrent tabs are not coordinated and may overwrite one another, so use one tab.
 
+
+Book search: public Open Library Search and Covers APIs, no credentials. The picker uses a locally listed starter shelf, 450 ms debounce, bounded request rate and limit, temporary cache, stale-request cancellation, and a manual fallback. Search queries and cover requests go directly to Open Library; selected metadata is persisted locally. Four covers per row on typical phones, three on narrow phones. A missing cover gets a placeholder. No book text is fetched.
