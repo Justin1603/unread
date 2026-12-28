@@ -128,3 +128,5 @@ The following entries record the state at the time; later entries supersede earl
 - Guest entry offers one-tap skip, planned weekdays, a daily duration, optional annual target and optional first book title, persisted browser-locally. Existing timer and library data stay intact. Changing an existing plan takes effect the following local day. Home uses the chosen daily goal and shows rest days; actual scheduled streak and XP calculation remain pending. Book title is prefilled for the reading flow, not a catalogue search.
 - Default skip plan: 20 minutes/all seven days, no annual goal. Personal data remains browser-local; a future cloud-backed guest identity must be securely authenticated without registration.
 - Offline tests: 56 passed, Pages-base TypeScript and Vite build passed. Physical phone verification and cloud backend remain pending.
+
+- Published source commit `2b392a7` and Pages commit `cd1a7d0`. Reloaded the public URL in a browser and confirmed the guest onboarding, visible skip button, weekday and duration controls, and optional book fields. Interactive onboarding and physical phone tests are still pending.
