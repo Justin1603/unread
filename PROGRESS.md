@@ -86,3 +86,9 @@ The following entries record the state at the time; later entries supersede earl
 
 - Normal npm.cmd test passed 43 tests and npm.cmd run build -- --base=/unread/ succeeded. In Chrome incognito at an emulated 390x844 viewport, an unfinished page draft (10 and 20) survived reload; invalid ordering showed an error and focused the current-page field. Correcting to 30 and 20 showed 10 pages and saved the summary. Synthetic data was discarded.
 - Compacted the page step and matched the white Continue and outlined Skip controls to the Figma direction; both are visible before validation at this viewport. Earlier QA covered skip and separate same-title records. Physical phone, screen reader, and multi-tab behavior remain unverified. The published demo remains local-only with no auth or sync.
+
+## 2026-12-28 - page logging deployment
+
+- Source commit 0bf3484 was pushed to public origin/main. Static-only gh-pages commit 834944d was published to https://justin1603.github.io/unread/; Pages deployment succeeded.
+- An incognito smoke test on the public site started and finished a synthetic session, restored a current-page draft after reload, and saved page 30 to the completion screen. Test data was discarded. A physical phone test, screen-reader test, and multi-tab coordination remain unverified.
+- This remains a local-only demo: no Google sign-in or Convex sync is configured. Sarvam voice transcription and photo extraction live tests remain pending.
