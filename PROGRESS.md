@@ -101,3 +101,9 @@ The following entries record the state at the time; later entries supersede earl
 
 - Follow-up review fixed restored linked-timer identity, persistent library read errors with retry, and status-button semantics. Normal npm test passed 51; the Pages-base TypeScript/Vite build passed.
 - Chrome incognito 390x844 local preview: two same-title books stayed distinct, linked pages and status moves persisted; after a linked timer reload and finish, a new Home session logged page 40 to the same library book. A malformed synthetic library showed an unavailable/retry state without replacement; retry recovered after valid data was restored. Test data discarded. Physical phone, screen reader and multi-tab remain untested.
+
+## 2026-12-28 - local library deployment
+
+- Source commit 31bb31f was pushed to public origin/main. Static-only gh-pages commit f429f7c deployed successfully to https://justin1603.github.io/unread/.
+- Public incognito smoke test: added a synthetic book to Reading, started and finished its linked session, saved current page 30, and saw Page 30 on the library card. Test data was discarded. Physical phone, screen-reader and multi-tab testing remain pending.
+- This remains a browser-local demo; Google sign-in and Convex sync are not configured. Live Sarvam voice and photo tests remain pending.
