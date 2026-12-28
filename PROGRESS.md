@@ -92,3 +92,12 @@ The following entries record the state at the time; later entries supersede earl
 - Source commit 0bf3484 was pushed to public origin/main. Static-only gh-pages commit 834944d was published to https://justin1603.github.io/unread/; Pages deployment succeeded.
 - An incognito smoke test on the public site started and finished a synthetic session, restored a current-page draft after reload, and saved page 30 to the completion screen. Test data was discarded. A physical phone test, screen-reader test, and multi-tab coordination remain unverified.
 - This remains a local-only demo: no Google sign-in or Convex sync is configured. Sarvam voice transcription and photo extraction live tests remain pending.
+
+## 2026-12-28 - local library increment
+
+- Added a local manual library with Reading, Up next and Finished, status moves and Continue reading. Books receive separate IDs even when titles match; new linked timers and sessions retain the title snapshot. Existing title-only sessions, active timers and page drafts are not migrated. Cards derive their page from linked logged sessions; skipping does not change it. Manual completion grants no XP.
+- `npm.cmd test` passed 47 offline tests; `npm.cmd run build -- --configLoader native` passed including TypeScript. Browser and physical phone inspection were not performed for this increment. No network, installation, deployment, account action, commit or push was performed.
+- The library is browser-local and has no catalogue or sync. Browser storage can be cleared. Multiple tabs are not coordinated and can overwrite each other. No live integrations or user testing are implied.
+
+- Follow-up review fixed restored linked-timer identity, persistent library read errors with retry, and status-button semantics. Normal npm test passed 51; the Pages-base TypeScript/Vite build passed.
+- Chrome incognito 390x844 local preview: two same-title books stayed distinct, linked pages and status moves persisted; after a linked timer reload and finish, a new Home session logged page 40 to the same library book. A malformed synthetic library showed an unavailable/retry state without replacement; retry recovered after valid data was restored. Test data discarded. Physical phone, screen reader and multi-tab remain untested.

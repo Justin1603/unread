@@ -47,3 +47,5 @@ An incognito smoke test on the published site used a synthetic Test Book with a 
 The GitHub Actions workflow has not run; publication used the manually built branch. This is a browser-storage demo, not a cloud-backed release.
 
 Vite loads frontend environment files from the separate `frontend-env` directory rather than the root `.env.local`, which is reserved for server-side tools. Do not place credentials in frontend files.
+
+The local Library lets you manually add a title and optional author to Reading or Up next, move books between all three statuses, and continue a Reading book. Each book has its own ID, so identical titles remain separate. A card shows the most recently saved page from sessions linked to that ID; older title-only sessions are not linked, and skipping pages does not change it. Finishing a book is manual and awards no XP. There is no catalogue or search. Library, sessions, timers and page drafts stay in this browser; storage errors are shown. Concurrent tabs are not coordinated and may overwrite one another, so use one tab.

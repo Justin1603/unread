@@ -22,7 +22,7 @@ export function finishTimer(storage, active, now) {
   const loaded = loadSessions(storage);
   if (loaded.error) return { ok: false, sessions: loaded.sessions };
   const existing = loaded.sessions.find(s => s.id === active.id);
-  const record = existing ?? { id: active.id, day: localDay(new Date(now)), seconds: elapsedSeconds(active.accumulated, active.startedAt, now), book: active.book, pageStatus: 'pending' };
+  const record = existing ?? { id: active.id, day: localDay(new Date(now)), seconds: elapsedSeconds(active.accumulated, active.startedAt, now), book: active.book, ...(active.bookId ? { bookId: active.bookId } : {}), pageStatus: 'pending' };
   const sessions = existing ? loaded.sessions : [...loaded.sessions, record];
   try { storage.setItem(sessionsKey, JSON.stringify(sessions)); storage.removeItem(activeKey); return { ok: true, sessions, record }; } catch { return { ok: false, sessions, record }; }
 }
@@ -67,4 +67,37 @@ export function savePages(storage, id, currentText, previousText, skip = false) 
   const sessions = loaded.sessions.map((s, i) => i === index ? updated : s);
   try { storage.setItem(sessionsKey, JSON.stringify(sessions)); return { ok: true, sessions, record: updated }; }
   catch { return { ok: false, error: 'Could not save page progress on this device. Try again or skip.' }; }
+}
+
+export const libraryKey = 'unread-demo-library-v1';
+const statuses = ['reading', 'up-next', 'finished'];
+const validBook = b => b && typeof b.id === 'string' && b.id.length > 0 && typeof b.title === 'string' && b.title.trim().length > 0 && b.title.length <= 120 && typeof b.author === 'string' && b.author.length <= 120 && statuses.includes(b.status);
+export function loadLibrary(storage) {
+  try { const raw = storage.getItem(libraryKey); if (raw === null) return { books: [], error: false }; const books = JSON.parse(raw); if (!Array.isArray(books) || !books.every(validBook) || new Set(books.map(b => b.id)).size !== books.length) throw Error(); return { books, error: false }; } catch { return { books: [], error: true }; }
+}
+export function addBook(storage, book) {
+  const loaded = loadLibrary(storage);
+  if (loaded.error) return { ok: false, readError: true };
+  if (!validBook(book) || loaded.books.some(b => b.id === book.id)) return { ok: false };
+  const books = [...loaded.books, book];
+  try { storage.setItem(libraryKey, JSON.stringify(books)); return { ok: true, books }; } catch { return { ok: false }; }
+}
+export function moveBook(storage, id, status) {
+  const loaded = loadLibrary(storage);
+  if (loaded.error) return { ok: false, readError: true };
+  if (!statuses.includes(status) || !loaded.books.some(b => b.id === id)) return { ok: false };
+  const books = loaded.books.map(b => b.id === id ? { ...b, status } : b);
+  try { storage.setItem(libraryKey, JSON.stringify(books)); return { ok: true, books }; } catch { return { ok: false }; }
+}
+export function bookPage(sessions, id) {
+  const logged = sessions.filter(s => s.bookId === id && s.pageStatus === 'logged' && Number.isSafeInteger(s.pages?.current) && s.pages.current >= 0);
+  return logged.length ? logged[logged.length - 1].pages.current : null;
+}
+
+// A failed read says nothing about whether an explicitly selected book exists.
+export function selectedLibraryBookId(id, library) {
+  return id && (library.error || library.books.some(book => book.id === id)) ? id : undefined;
+}
+export function libraryReadState(previous, result) {
+  return result.error ? { books: previous.books, error: true } : { books: result.books, error: false };
 }
