@@ -16,3 +16,46 @@
 - The subsequent live run returned structurally valid cards but copied prompt instructions into descriptions, repeated the same insight description, and assigned an unsupported reading-speed label. API connectivity remains confirmed; recap quality remains unaccepted. Switched to JSON object mode with a simpler content-first prompt, and added regression checks for instruction echo, duplicate copy and unsupported speed labels. 18 offline tests passed; live retest required.
 - JSON object mode live retest returned provider_response_invalid; the old parser hid whether the content was missing or malformed. Restored strict JSON schema mode (previously parsed successfully), kept improved prompt and validation, raised the bounded token budget and added pre-parse metadata and specific error codes. 22 offline tests passed. Live quality remains pending; voice/photo checks can proceed independently.
 - Strict-schema live retest returned two readable, distinct insights (morning consistency and calm/focus themes), with zero discarded insights and zero editorial warnings. Five of six morning sessions is correct. The calm/focus insight should cite n2 for distraction removal; the identity is cropped in the screenshot, so full editorial approval and evidence completeness are still pending. Recap connectivity and usable candidate generation are demonstrated. Proceed to the independent voice and photo live checks rather than blocking on editorial polish.
+
+## 2026-12-28
+
+- Added a first local-only React/TypeScript reading demo: Home, manual book title and duration setup, start/pause/resume/finish timer, local session history and a weekly reading-day strip. Other tabs are placeholders. The demo explicitly does not provide sign-in, cloud sync, XP or scheduled streaks.
+- Session records are stored in browser local storage when available. Active timers are not restored after a reload; local data can be cleared by the browser. No captures, network requests, or Sarvam calls are made by the app.
+- `npm.cmd test`: 25 offline tests passed, including the existing Sarvam tests and three timer/date tests. These do not verify a browser or real integrations.
+- React, React DOM, TypeScript, Vite and their React type packages are declared in package.json but were not installed, as requested. No lockfile was generated. Build and phone/browser inspection remain unverified. No authentication, Convex backend, real book search, rewards, card export, deployment or user testing has been completed.
+- Next: with permission to install dependencies, run `npm install`, `npm run build`, and `npm run dev`, then inspect the complete flow at phone width and on a phone. Configure Convex and Google authentication separately before storing real accounts or claiming authoritative rewards.
+
+## 2026-12-28 — local demo visual and timer revision
+
+- Reworked the local Home and reading session layouts around the documented high-fi structure. The weekly strip shows local reading days, not scheduled streaks; annual goals and other unsupported areas remain unavailable.
+- The session goal defaults to 15 minutes and is independent of the fixed 20-minute demo daily target. Active timers are stored locally and restored after reload; running time uses the device clock, and paused time is excluded. Finishing uses a session ID to avoid duplicate records when a save is retried. Storage errors are shown and existing records are retained where possible.
+- `npm.cmd test`: 29 offline tests passed, including timer restoration, pause, duplicate finish, goal separation and storage failures; Sarvam tests remain intact. `npm.cmd run build` could not run because TypeScript and the app dependencies are not installed. No installation was performed.
+- Browser and phone visual inspection, app build, live integrations and multi-tab timer coordination remain unverified. Browser storage can be cleared, and changing the device clock affects elapsed time. No deployment or user testing was performed.
+
+
+## 2026-12-28 - QA and deployment preparation
+
+- A separate preinstalled Vite 8 preview at 390 x 844 exercised start, reload, pause, reload, and finish. Setup navigation, labels, timer controls and Home spacing were subsequently adjusted; the revised layout still needs visual verification.
+- A manual-only GitHub Pages workflow was added locally. It has not run or deployed; the first push containing it was later rejected because the existing GitHub OAuth token lacks workflow scope. Branch-based deployment is now pending.
+- Vite frontend environment loading is isolated from the root `.env.local`; Sarvam's server-side setup remains unchanged. The declared project build and physical phone test remain pending. No account configuration or user testing was performed.
+- `npm.cmd test`: 29 offline tests passed.
+
+## 2026-12-28 - revised preview QA
+
+- Browser QA of the revised Vite 8 preview at 390 x 844 confirmed the setup action is visible and navigation is hidden. The timer still showed the old button styles and labels.
+- Updated the timer to show a white Pause reading button while active, an orange gradient Resume reading button while paused, and an outlined Finish session button. The header now shows Reading session with In session or Session paused. Existing actions and navigation were retained.
+- `npm.cmd test`: 29 offline tests passed. The updated timer has not yet been visually checked in the browser; no deployment or physical phone test was performed.
+
+## 2026-12-28 - timer save type and build checks
+
+- Fixed the finish screen's handling of a potentially missing save record. A retry after an interrupted cleanup now returns the original saved record, so the displayed result matches the stored session without creating a duplicate. Storage failures still leave the timer paused for retry.
+- `npm.cmd test`: 30 offline tests passed, including a new interrupted-cleanup retry check. The previously reported dependency install completed with 21 packages and 0 vulnerabilities; npm warned that the esbuild postinstall was not allowed.
+- TypeScript passed during both build attempts. The exact `npm.cmd run build` and `npm.cmd run build -- --base=/unread/` commands then failed because Vite's default configuration bundler could not read the parent directory in this restricted workspace. Both builds succeeded with `--configLoader native` added; the Pages-base build produced `/unread/` asset paths. The configured GitHub Actions build has not been run.
+- Earlier desktop browser preview at 390 x 844 exercised start, reload, pause, reload and finish. The revised setup was inspected, but the later timer styling and this save fix have not been checked in a browser. A physical phone test remains pending. Browser storage is local and can be cleared; device clock changes affect elapsed time, and multi-tab coordination is unverified. No deployment or user testing was performed.
+- Follow-up: the exact Pages-base build succeeded in normal PowerShell with Vite 6.4.6. A local Pages-base preview in Chrome incognito exercised a synthetic 5-minute book session, pause, paused reload, resume and finish; 00:01 saved and Home marked a reading day. This supersedes the earlier timer styling note; the interrupted-cleanup retry is automated-test-only. Incognito test data was discarded. Physical phone testing remains pending.
+
+## 2026-12-28 - Pages push status
+
+- The first push of the local unpushed commit failed because it contains `.github/workflows/pages.yml` and the existing GitHub OAuth token lacks workflow scope. The workflow has not run or deployed. A manually published GitHub Pages branch is planned; publishing the branch and configuring Pages remain pending.
+- The `/unread/` Pages-base build succeeded locally in normal PowerShell, and its local Chrome incognito preview exercised a synthetic session through pause, reload, resume and finish. This did not test a published site or branch-based deployment. A physical phone test remains pending.
+- The demo stores sessions in browser storage on that device and has no sign-in, cloud sync, XP, scheduled streaks or real book search. Browser data can be cleared, device clock changes affect elapsed time, and multi-tab coordination remains unverified.
