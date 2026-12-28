@@ -145,3 +145,8 @@ The following entries record the state at the time; later entries supersede earl
 
 - Implemented browser-local cumulative minute XP, daily caps, scaled daily goal bonuses, scheduled streaks, one-time milestone and eligible book completion rewards, levels and nine badges. Home, session results and You show derived progress. No public ranking eligibility or real backend. Off-day XP and badge definitions are provisional; session duration is allocated to its finish day, and existing ID-bearing history is included. Book completion remains self-reported, requires at least one minute of linked history, and is deduplicated by catalogue work or normalized manual title/author.
 - 68 offline tests passed; TypeScript and Pages-base Vite build passed. Physical-phone QA and share card export remain pending.
+
+## Session card export — first hero moment
+
+- Completion now opens with the actual generated image preview. Two export formats (1080-square and 1080 × 1920 Story); explicit file sharing if supported, PNG download fallback, return home. Title, author, cover/placeholder, duration, session XP/streak, optional logged page difference and achieved milestone, date. Private notes/captures/IDs excluded; no posting automatically. A CORS-blocked or unavailable cover uses a placeholder. No AI call or XP is triggered by exporting. All card generation is local.
+- 74 offline tests passed (including six card/privacy/format/export checks); TypeScript and Pages-base Vite build passed. Local Chromium executable was unavailable; physical phone/native share-sheet QA remains pending.

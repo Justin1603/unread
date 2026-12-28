@@ -56,3 +56,7 @@ Book search: public Open Library Search and Covers APIs, no credentials. The pic
 ## Guest rewards
 
 XP is derived locally from unique saved sessions: 1 XP per whole cumulative minute, capped at 60 time XP per day; scaled goal bonuses once daily; 7/30 scheduled-day milestone bonuses once per reader. Rest days never advance or reset streaks (ordinary time/goal XP on rest days is provisional). A missed scheduled day resets the streak after that day ends. Changes start tomorrow. Legacy ID-bearing sessions count toward local rewards, and sessions use their finish day. Book completion is self-reported and requires linked reading history. Badge windows and thresholds are demo choices. Local rewards cannot qualify for public leaderboards; device-clock and browser storage can be manipulated.
+
+## Shareable session cards
+
+After page logging or skip, the completion screen shows a locally rendered PNG preview. Switch between 1080 × 1080 (Post) and 1080 × 1920 (Story), then Save image or Share card. The native share sheet is used when file sharing is supported; otherwise the image downloads. The card includes only its visible title/author, catalogue cover or placeholder, logged time, earned XP, scheduled streak, optional logged page difference, milestone, and session day. No private captures, user IDs or notes are included. No automatic posting, no AI or server request; an anonymous public cover image request may occur. If cross-origin cover loading fails, a placeholder is rendered. Closing the result screen returns to the existing local reading flow.
