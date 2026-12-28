@@ -19,7 +19,7 @@ Early development. Product and high-fidelity designs are complete. The project i
 
 ## Run the API spike
 
-Requires Node.js 22+ (no additional dependencies for this spike).
+Requires Node.js 22+ and the project dependencies installed with `npm install`. The full test suite includes Convex configuration checks.
 
 ```sh
 npm test
@@ -31,7 +31,7 @@ See [SARVAM.md](SARVAM.md) to configure a local API key and run the three live c
 
 The React demo is local-only: it has no Google sign-in, Convex backend, cloud sync, XP, scheduled streaks, or book search. After finishing, you can log a current page and optional previous page, or skip. Page records belong to that session and are not merged by title. Finished sessions are stored in this browser when local storage is available; clearing browser data removes them. An active timer is restored after reload when browser storage works. Running time includes time while the page is closed or backgrounded; paused time is excluded. The timer uses the device clock, so changing that clock can affect the result. A storage error is shown instead of a saved confirmation. Do not use it for private reading data on a shared device.
 
-Requirements: Node.js 22 or newer and npm. Run `npm install`, then `npm run dev` to open the local app. Run `npm run build` to type-check and build it. On Windows PowerShell where `npm` scripts are blocked, use `npm.cmd` instead. The React, React DOM, TypeScript, Vite, and React type package versions are declared in package.json. `npm.cmd test` runs the existing offline Sarvam tests and the reading timer tests without installing those app packages.
+Requirements: Node.js 22 or newer and npm. Run `npm install`, then `npm run dev` to open the local app. Run `npm run build` to type-check and build it. On Windows PowerShell where `npm` scripts are blocked, use `npm.cmd` instead. The React, React DOM, TypeScript, Vite, and React type package versions are declared in package.json. `npm.cmd test` runs the offline Sarvam, local app and Convex configuration tests; it requires the installed project dependencies.
 
 The daily target is fixed at 20 minutes in this demo; the separate session goal defaults to 15 minutes. Scheduled streaks, annual targets, XP, accounts and cloud sync are unavailable. Local storage can be cleared by the browser and is not suitable for sensitive data. Multi-tab use and device clock changes are not coordinated.
 
@@ -40,7 +40,7 @@ A real release still needs a Convex project and server functions, Google authent
 
 ## GitHub Pages status
 
-The static demo is published at https://justin1603.github.io/unread/. Source commit `e08cd2c` was pushed to public `origin/main`, and a manually built static-only `gh-pages` branch at commit `7b9a60e` was pushed. GitHub automatically enabled Pages. The public URL loaded in Chrome.
+The static demo is published at https://justin1603.github.io/unread/. Source commit `31bb31f` was pushed to public `origin/main`, and a manually built static-only `gh-pages` branch at commit `f429f7c` was pushed. GitHub automatically enabled Pages. The public URL loaded in Chrome.
 
 An incognito smoke test on the published site used a synthetic Test Book with a 5-minute goal: start, pause, reload while paused, resume, and finish at 00:01. Returning home showed a reading-day mark. The test data was discarded. A physical phone test remains pending.
 
