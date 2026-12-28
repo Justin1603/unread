@@ -23,7 +23,7 @@ export function finishTimer(storage, active, now) {
   const loaded = loadSessions(storage);
   if (loaded.error) return { ok: false, sessions: loaded.sessions };
   const existing = loaded.sessions.find(s => s.id === active.id);
-  const record = existing ?? { id: active.id, day: localDay(new Date(now)), seconds: elapsedSeconds(active.accumulated, active.startedAt, now), book: active.book, ...(active.bookId ? { bookId: active.bookId } : {}), ...(active.bookMeta ? {bookMeta:active.bookMeta} : {}), pageStatus: 'pending' };
+  const record = existing ?? { id: active.id, day: localDay(new Date(now)), seconds: elapsedSeconds(active.accumulated, active.startedAt, now), book: active.book, ...(active.bookId ? { bookId: active.bookId } : {}), ...(active.bookMeta ? {bookMeta:active.bookMeta} : {}), ...(Number.isInteger(active.startHour)&&active.startHour>=0&&active.startHour<=23?{startHour:active.startHour}:{}), pageStatus: 'pending' };
   const sessions = existing ? loaded.sessions : [...loaded.sessions, record];
   try { storage.setItem(sessionsKey, JSON.stringify(sessions)); storage.removeItem(activeKey); return { ok: true, sessions, record }; } catch { return { ok: false, sessions, record }; }
 }
@@ -83,11 +83,20 @@ export function addBook(storage, book) {
   const books = [...loaded.books, book];
   try { storage.setItem(libraryKey, JSON.stringify(books)); return { ok: true, books }; } catch { return { ok: false }; }
 }
-export function moveBook(storage, id, status) {
+export function moveBook(storage, id, status, now=Date.now()) {
   const loaded = loadLibrary(storage);
   if (loaded.error) return { ok: false, readError: true };
   if (!statuses.includes(status) || !loaded.books.some(b => b.id === id)) return { ok: false };
-  const books = loaded.books.map(b => b.id === id ? { ...b, status } : b);
+  const day=localDay(new Date(now));
+  const sessions=status==='finished'?loadSessions(storage):null;
+  const distinct=new Set();
+  const linkedSeconds=sessions&&!sessions.error?sessions.sessions.filter(s=>{
+    if(!s.id||distinct.has(s.id)||s.bookId!==id||s.day>day)return false;
+    distinct.add(s.id);return true;
+  }).reduce((sum,s)=>sum+s.seconds,0):0;
+  const books = loaded.books.map(b => b.id !== id ? b : { ...b, status,
+    ...(status==='finished'?{completedOn:b.completedOn??day,...(b.completionRewardDay?{}:linkedSeconds>=60?{completionRewardDay:day}:{})}:{})
+  });
   try { storage.setItem(libraryKey, JSON.stringify(books)); return { ok: true, books }; } catch { return { ok: false }; }
 }
 export function bookPage(sessions, id) {

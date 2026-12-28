@@ -45,3 +45,5 @@ test('library status controls use pressed buttons and picker changes resolve exp
   assert.match(source, /Retry library/);
 });
 
+
+test("book completion eligibility persists across status changes",()=>{const s=storage();addBook(s,book("a"));addBook(s,book("b"));const now=new Date(2026,11,28,12).getTime();finishTimer(s,{id:"read-a",bookId:"a",book:"Same title",goal:5,accumulated:60000,startedAt:null,startHour:9},now);assert.equal(loadSessions(s).sessions[0].startHour,9);assert.ok(moveBook(s,"a","finished",now).ok);assert.equal(loadLibrary(s).books[0].completionRewardDay,"2026-12-28");assert.ok(moveBook(s,"a","reading",now).ok);assert.ok(moveBook(s,"a","finished",now+86400000).ok);assert.equal(loadLibrary(s).books[0].completionRewardDay,"2026-12-28");assert.ok(moveBook(s,"b","finished",now).ok);assert.equal(loadLibrary(s).books[1].completionRewardDay,undefined);});

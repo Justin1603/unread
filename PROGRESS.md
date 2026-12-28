@@ -140,3 +140,8 @@ The following entries record the state at the time; later entries supersede earl
 - 61 offline tests passed; TypeScript and Pages-base Vite build passed.
 
 - Published source `5ddc4cf` and Pages `f5224a4`. Live browser test searched Dune (not a starter title), returned live catalogue results with visible covers, selected the first Frank Herbert result, verified the compact selected-book card, and removed the unsaved test selection. Physical phone layout and all three interactive flows still need direct QA.
+
+## Local rewards and scheduled streaks
+
+- Implemented browser-local cumulative minute XP, daily caps, scaled daily goal bonuses, scheduled streaks, one-time milestone and eligible book completion rewards, levels and nine badges. Home, session results and You show derived progress. No public ranking eligibility or real backend. Off-day XP and badge definitions are provisional; session duration is allocated to its finish day, and existing ID-bearing history is included. Book completion remains self-reported, requires at least one minute of linked history, and is deduplicated by catalogue work or normalized manual title/author.
+- 68 offline tests passed; TypeScript and Pages-base Vite build passed. Physical-phone QA and share card export remain pending.
