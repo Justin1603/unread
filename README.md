@@ -33,9 +33,9 @@ The React demo is local-only: it has no Google sign-in, Convex backend, cloud sy
 
 Requirements: Node.js 22 or newer and npm. Run `npm install`, then `npm run dev` to open the local app. Run `npm run build` to type-check and build it. On Windows PowerShell where `npm` scripts are blocked, use `npm.cmd` instead. The React, React DOM, TypeScript, Vite, and React type package versions are declared in package.json. `npm.cmd test` runs the offline Sarvam, local app and Convex configuration tests; it requires the installed project dependencies.
 
-The daily target is fixed at 20 minutes in this demo; the separate session goal defaults to 15 minutes. Scheduled streaks, annual targets, XP, accounts and cloud sync are unavailable. Local storage can be cleared by the browser and is not suitable for sensitive data. Multi-tab use and device clock changes are not coordinated.
+Guest onboarding is optional and has a prominent skip action. Choose planned weekdays, a daily reading goal, an optional annual book goal, and an optional first book title. Preferences are stored browser-locally; changes to an existing plan are effective the next local day. Defaults on skip are 20 minutes and all seven days, with no annual target. Current session goals remain independent. XP, scheduled streak calculation, annual completion tracking and cloud sync are still unavailable. Local storage can be cleared by the browser and is not suitable for sensitive data. Multi-tab use and device clock changes are not coordinated.
 
-A real release still needs a Convex project and server functions, Google authentication configured with Convex Auth, a book catalogue, and server-owned session and reward rules. No credentials belong in the browser bundle. These integrations have not been configured or tested.
+The hackathon app has no Google sign-in or registration requirement. A real cloud-backed guest release still needs a Convex project, secure anonymous ownership, server functions, a book catalogue and server-owned session and reward rules. No credentials belong in the browser bundle. These integrations have not been configured or tested.
 
 
 ## GitHub Pages status
@@ -49,3 +49,4 @@ The GitHub Actions workflow has not run; publication used the manually built bra
 Vite loads frontend environment files from the separate `frontend-env` directory rather than the root `.env.local`, which is reserved for server-side tools. Do not place credentials in frontend files.
 
 The local Library lets you manually add a title and optional author to Reading or Up next, move books between all three statuses, and continue a Reading book. Each book has its own ID, so identical titles remain separate. A card shows the most recently saved page from sessions linked to that ID; older title-only sessions are not linked, and skipping pages does not change it. Finishing a book is manual and awards no XP. There is no catalogue or search. Library, sessions, timers and page drafts stay in this browser; storage errors are shown. Concurrent tabs are not coordinated and may overwrite one another, so use one tab.
+

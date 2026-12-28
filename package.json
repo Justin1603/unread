@@ -15,7 +15,6 @@
     "sarvam:photo": "node --env-file-if-exists=.env.local sarvam/cli.mjs photo"
   },
   "dependencies": {
-    "@convex-dev/auth": "^2.1.0",
     "convex": "^1.52.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

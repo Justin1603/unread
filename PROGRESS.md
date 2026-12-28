@@ -120,3 +120,11 @@ The following entries record the state at the time; later entries supersede earl
 - The backend TypeScript configuration now includes nested and future `.ts` sources while excluding the Convex `_generated` directory as a root source. The standard build checks both frontend and backend configurations. The README now states that the full offline test suite needs installed project dependencies.
 - Offline verification: `npm.cmd test` passed all 54 tests, including a temporary-fixture check for backend source inclusion and generated-file exclusion. `npm.cmd run build` passed both TypeScript checks but Vite could not load its configuration because the sandbox denied access to the parent directory. `npm.cmd run build -- --configLoader native` passed. No browser or live authentication verification was performed; no network, installation, deployment, commit or push was performed.
 - Normal PowerShell verification: all 54 tests passed and the standard Pages-base build passed both TypeScript checks and Vite 6.4.6. No live auth verification or deployment was performed.
+
+
+## 2026-12-28 — sign-in-free hackathon guest entry
+
+- User explicitly removed Google sign-in from the hackathon scope. Removed the unused OAuth configuration, its dependency and credential requirements; the existing session schema/model is retained but not deployed. No user-data endpoints are exposed.
+- Guest entry offers one-tap skip, planned weekdays, a daily duration, optional annual target and optional first book title, persisted browser-locally. Existing timer and library data stay intact. Changing an existing plan takes effect the following local day. Home uses the chosen daily goal and shows rest days; actual scheduled streak and XP calculation remain pending. Book title is prefilled for the reading flow, not a catalogue search.
+- Default skip plan: 20 minutes/all seven days, no annual goal. Personal data remains browser-local; a future cloud-backed guest identity must be securely authenticated without registration.
+- Offline tests: 56 passed, Pages-base TypeScript and Vite build passed. Physical phone verification and cloud backend remain pending.

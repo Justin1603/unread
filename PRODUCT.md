@@ -8,7 +8,7 @@ Target: readers who want to finish more physical books, including beginners and 
 
 ## Core loop
 
-1. Google sign-in; select a book; choose planned weekdays; choose daily duration and annual book goal.
+1. Open as a guest without registration; optionally select a book, choose planned weekdays, daily duration and annual book goal, or skip straight to Home.
 2. Start session; pause/resume; finish and optionally log pages.
 3. Optionally record a reflection or photograph a passage; review/edit extracted text.
 4. Save session, award XP, update scheduled streak and progress, unlock achievements.
@@ -19,9 +19,9 @@ Two hero moments: a shareable activity card after every completed session; a per
 
 ## Balanced MVP
 
-**Must work:** authentication, real book search, reading queue/history, timer, page progress, scheduled weekdays, daily and yearly goals, XP, streaks, levels, badges, friend discovery and following, friends/global XP and streak leaderboards, optional Sarvam voice transcription/photo text extraction, monthly AI recaps, actual card export.
+**Must work:** sign-in-free guest access, real book search, reading queue/history, timer, page progress, scheduled weekdays, daily and yearly goals, XP, streaks, levels, badges, friend discovery and following, friends/global XP and streak leaderboards, optional Sarvam voice transcription/photo text extraction, monthly AI recaps, actual card export.
 
-**Not in MVP:** activity feed, likes/comments, clubs/challenges/leagues, streak freezes, an e-reader, book-summary replacement for books, standalone knowledge management, annual Wrapped. Optional if time: reminders, profile customisation, extra cards, weekly recap.
+**Not in MVP:** Google sign-in or mandatory registration, activity feed, likes/comments, clubs/challenges/leagues, streak freezes, an e-reader, book-summary replacement for books, standalone knowledge management, annual Wrapped. Optional if time: reminders, profile customisation, extra cards, weekly recap.
 
 Navigation: Home (today, streak, current book, annual goal, recent activity, recap); Library (reading/up next/finished, details and private captures); central Read action (setup/timer/log/capture/reward/share); Compete (friends/global, XP/streak, week/month XP, find/follow); You (stats/history/levels/badges/settings/recap archive). Recaps are not a separate tab.
 
@@ -46,7 +46,7 @@ Pages and reading speed do not award XP. Time awards 1 XP per whole minute, capp
 - Use an IANA timezone; calculate day boundaries and grant records server-side. Proposed: schedule changes take effect the next local day and never retroactively repair a missed day; review tie-break and crossing-midnight policies before implementation.
 - Show current, best and calendar; milestone targets 3, 7, 14, 30, 50, 100, 365. No freezes.
 - Leaderboards: weekly/monthly XP independently from lifetime XP; current streak separately. Friends vs global. Explain that physical reading is self-reported, not objectively verified.
-- Public profiles expose public progress only, subject to privacy. Captures and reflections are private by default.
+- Public profiles expose public progress only, subject to privacy. Captures and reflections are private by default. Hackathon guest access requires no email or password; device-local records are isolated per browser. Before cloud sync, use an automatically provisioned, securely authenticated anonymous identity, not a shared user ID or an unverified client ID. Public competition requires server-owned reward data. Until that backend exists, label local or seeded competition as demo-only.
 
 | Level | Lifetime XP | Title |
 |---:|---:|---|
@@ -68,3 +68,4 @@ A: transcribe optional voice reflection, allow review; B: extract text from an o
 ## Validation
 
 Riskiest product guess: celebrating physical reading encourages return and sharing. Before building much, observe one reader using onboarding and first-session flow; ask if they would return tomorrow or share. Test 5 vs 30-minute goals, weekend schedules, privacy and card comprehension. Then test with ten actual people if possible. No user testing or traction is claimed to date.
+

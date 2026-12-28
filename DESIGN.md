@@ -27,7 +27,7 @@ Typography: Geist Light for large timer (~84px), Regular display 42, Semibold 36
 
 ## Screens and states
 
-- Welcome: "Make reading a habit worth celebrating." Google sign-in, pending/error.
+- Welcome: "Make reading a habit worth celebrating." Guest access with a prominent skip-to-app action; no email, password or Google sign-in.
 - Book selection/search: results, no results, loading/error, select current book and queue.
 - Weekly schedule: weekday tiles and clear rest-day rule (Mon–Fri example). Daily goal: duration grid, annual goal, ready screen. Validation/selection state.
 - Home: first visit, returning, goal completed. Featured today metric/CTA, schedule, book progress, annual goal, history, recap.
@@ -42,3 +42,4 @@ Typography: Geist Light for large timer (~84px), Regular display 42, Semibold 36
 Session cards use a book-cover-led visual, oversized independent metrics, optional achievement, explicit private-content preview. Readable as an exported image. Wrapped stories use a seven-step progress treatment, large insights, factual data visualisation, and share-by-choice. Copy should be specific, short and human. Do not put filler explanatory text on every heading.
 
 Book cover thumbnails are illustrative in the current high-fi; replace with authorized catalogue cover assets and a fallback. High-fi prototype connections are not fully rewired or end-to-end tested. Final logo/asset licensing remains open.
+
