@@ -138,3 +138,5 @@ The following entries record the state at the time; later entries supersede earl
 - Live catalogue HTTP/CORS response confirmed independently; full physical-phone interaction remains pending. Offline suite and production build verified below.
 
 - 61 offline tests passed; TypeScript and Pages-base Vite build passed.
+
+- Published source `5ddc4cf` and Pages `f5224a4`. Live browser test searched Dune (not a starter title), returned live catalogue results with visible covers, selected the first Frank Herbert result, verified the compact selected-book card, and removed the unsaved test selection. Physical phone layout and all three interactive flows still need direct QA.
