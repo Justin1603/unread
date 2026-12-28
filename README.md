@@ -6,7 +6,7 @@ Track reading sessions, set a realistic weekly schedule and daily goal, celebrat
 
 ## Status
 
-Early development. Product and high-fidelity designs are complete. The project includes specifications, an independent Sarvam API proof of concept, and a local-only reading demo. The first live recap request succeeded with synthetic data; editorial quality is being refined. Voice/photo live checks, the full app, and deployment are still pending.
+Early development. Product and high-fidelity designs are complete. The project includes specifications, an independent Sarvam API proof of concept, and a local-only reading demo. The first live recap request succeeded with synthetic data; editorial quality is being refined. Voice/photo live checks and the full app are still pending. A static demo is published on GitHub Pages.
 
 ## Project guides
 
@@ -29,7 +29,7 @@ See [SARVAM.md](SARVAM.md) to configure a local API key and run the three live c
 
 ## Local reading demo
 
-The React demo is local-only: it has no sign-in, cloud sync, XP, or real book search. Finished sessions are stored in this browser when local storage is available; clearing browser data removes them. An active timer is restored after reload when browser storage works. Running time includes time while the page is closed or backgrounded; paused time is excluded. The timer uses the device clock, so changing that clock can affect the result. A storage error is shown instead of a saved confirmation. Do not use it for private reading data on a shared device.
+The React demo is local-only: it has no Google sign-in, Convex backend, cloud sync, XP, scheduled streaks, or book search. Finished sessions are stored in this browser when local storage is available; clearing browser data removes them. An active timer is restored after reload when browser storage works. Running time includes time while the page is closed or backgrounded; paused time is excluded. The timer uses the device clock, so changing that clock can affect the result. A storage error is shown instead of a saved confirmation. Do not use it for private reading data on a shared device.
 
 Requirements: Node.js 22 or newer and npm. Run `npm install`, then `npm run dev` to open the local app. Run `npm run build` to type-check and build it. On Windows PowerShell where `npm` scripts are blocked, use `npm.cmd` instead. The React, React DOM, TypeScript, Vite, and React type package versions are declared in package.json. `npm.cmd test` runs the existing offline Sarvam tests and the reading timer tests without installing those app packages.
 
@@ -40,8 +40,10 @@ A real release still needs a Convex project and server functions, Google authent
 
 ## GitHub Pages status
 
-The first push of the local unpushed commit was rejected because it includes `.github/workflows/pages.yml` and the existing GitHub OAuth token lacks workflow scope. The workflow has not run or deployed. A manually published GitHub Pages branch is planned, but branch-based deployment and Pages configuration are pending.
+The static demo is published at https://justin1603.github.io/unread/. Source commit `e08cd2c` was pushed to public `origin/main`, and a manually built static-only `gh-pages` branch at commit `7b9a60e` was pushed. GitHub automatically enabled Pages. The public URL loaded in Chrome.
 
-The Pages-base build was tested locally with `/unread/` asset paths. A local preview of that build in Chrome incognito exercised a synthetic reading session through pause, reload, resume and finish. This is an isolated local build and preview, not a published site or a test of branch-based deployment. A physical phone test remains pending.
+An incognito smoke test on the published site used a synthetic Test Book with a 5-minute goal: start, pause, reload while paused, resume, and finish at 00:01. Returning home showed a reading-day mark. The test data was discarded. A physical phone test remains pending.
+
+The GitHub Actions workflow has not run; publication used the manually built branch. This is a browser-storage demo, not a cloud-backed release.
 
 Vite loads frontend environment files from the separate `frontend-env` directory rather than the root `.env.local`, which is reserved for server-side tools. Do not place credentials in frontend files.

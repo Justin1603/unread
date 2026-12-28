@@ -19,6 +19,8 @@
 
 ## 2026-12-28
 
+The following entries record the state at the time; later entries supersede earlier pending items.
+
 - Added a first local-only React/TypeScript reading demo: Home, manual book title and duration setup, start/pause/resume/finish timer, local session history and a weekly reading-day strip. Other tabs are placeholders. The demo explicitly does not provide sign-in, cloud sync, XP or scheduled streaks.
 - Session records are stored in browser local storage when available. Active timers are not restored after a reload; local data can be cleared by the browser. No captures, network requests, or Sarvam calls are made by the app.
 - `npm.cmd test`: 25 offline tests passed, including the existing Sarvam tests and three timer/date tests. These do not verify a browser or real integrations.
@@ -54,8 +56,8 @@
 - Earlier desktop browser preview at 390 x 844 exercised start, reload, pause, reload and finish. The revised setup was inspected, but the later timer styling and this save fix have not been checked in a browser. A physical phone test remains pending. Browser storage is local and can be cleared; device clock changes affect elapsed time, and multi-tab coordination is unverified. No deployment or user testing was performed.
 - Follow-up: the exact Pages-base build succeeded in normal PowerShell with Vite 6.4.6. A local Pages-base preview in Chrome incognito exercised a synthetic 5-minute book session, pause, paused reload, resume and finish; 00:01 saved and Home marked a reading day. This supersedes the earlier timer styling note; the interrupted-cleanup retry is automated-test-only. Incognito test data was discarded. Physical phone testing remains pending.
 
-## 2026-12-28 - Pages push status
+## 2026-12-28 - first deployment
 
-- The first push of the local unpushed commit failed because it contains `.github/workflows/pages.yml` and the existing GitHub OAuth token lacks workflow scope. The workflow has not run or deployed. A manually published GitHub Pages branch is planned; publishing the branch and configuring Pages remain pending.
-- The `/unread/` Pages-base build succeeded locally in normal PowerShell, and its local Chrome incognito preview exercised a synthetic session through pause, reload, resume and finish. This did not test a published site or branch-based deployment. A physical phone test remains pending.
-- The demo stores sessions in browser storage on that device and has no sign-in, cloud sync, XP, scheduled streaks or real book search. Browser data can be cleared, device clock changes affect elapsed time, and multi-tab coordination remains unverified.
+- Source commit `e08cd2c` was pushed to public `origin/main`. A manually built static-only `gh-pages` branch at commit `7b9a60e` was pushed, and GitHub automatically enabled Pages at https://justin1603.github.io/unread/. The public URL loaded in Chrome. The GitHub Actions workflow has not run; the earlier rejected push and pending branch publication are superseded by this deployment.
+- An incognito smoke test on the published site used a synthetic Test Book with a 5-minute goal: start, pause, reload while paused, resume, and finish at 00:01. Returning home showed a reading-day mark. Test data was discarded. A physical phone test remains pending.
+- The app is a local browser-storage demo only. It has no Google sign-in, Convex backend, cloud sync, XP, scheduled streaks or book search. Browser data can be cleared, device clock changes affect elapsed time, and multi-tab coordination remains unverified.
