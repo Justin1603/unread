@@ -60,3 +60,18 @@ XP is derived locally from unique saved sessions: 1 XP per whole cumulative minu
 ## Shareable session cards
 
 After page logging or skip, the completion screen shows a locally rendered PNG preview. Switch between 1080 × 1080 (Post) and 1080 × 1920 (Story), then Save image or Share card. The native share sheet is used when file sharing is supported; otherwise the image downloads. The card includes only its visible title/author, catalogue cover or placeholder, logged time, earned XP, scheduled streak, optional logged page difference, milestone, and session day. No private captures, user IDs or notes are included. No automatic posting, no AI or server request; an anonymous public cover image request may occur. If cross-origin cover loading fails, a placeholder is rendered. Closing the result screen returns to the existing local reading flow.
+
+## Run Sarvam inside Unread (private demo server)
+
+GitHub Pages has no server runtime: its notes, reading statistics and fictional Wrapped preview work locally, but live Sarvam processing requires the Node server. Use the same `.env.local` you already configured for the Sarvam CLI; do not commit the key or put it in frontend code. From a clean project folder on Windows:
+
+```powershell
+git pull
+npm.cmd install
+npm.cmd run build -- --base=/unread/
+npm.cmd start
+```
+
+Open http://localhost:4173/unread/ on the computer. The terminal prints whether Sarvam is configured, without printing the key. To test on a phone on the **same trusted private Wi-Fi**, stop the server (Ctrl+C) and run `npm.cmd start -- --lan`. Run `ipconfig`, find the Wi-Fi IPv4 address, then open `http://<IPv4-address>:4173/unread/` on the phone. This is plain HTTP; use only synthetic demo notes/media, do not port-forward or expose the server to the internet. Microphone recording requires a secure browser context (localhost or HTTPS); on HTTP LAN use an existing short audio file instead. Image capture/upload depends on device support. Public HTTPS hosting, authenticated guest identities, distributed rate limits and retention policy are pending. The phone and laptop have separate local reading histories.
+
+After finishing a session and viewing its card, add a private reflection/highlight. You can type a note without AI, or explicitly send a short audio clip or photo to Sarvam and review the returned text before saving. Only approved text stays in local browser storage; raw media is not stored by Unread. The You screen displays and lets you remove notes. Wrapped shows current-month factual stats, can generate candidate AI insights only with enough history (3 sessions and 2 notes), and has a clearly labelled fictional example for a judge walkthrough. Actual AI output can be edited and approved before story export; save PNG individually. The example does not modify your history. AI output approval is not a guarantee of accuracy. Recap archive/persistence and public HTTPS AI deployment are pending. A private server permits up to 20 inference requests per process lifetime, one at a time, no automatic retries; restarting resets the cap. Actual provider billing/limits need account verification.

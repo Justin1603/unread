@@ -7,7 +7,7 @@
 | 2 — Guest access/catalogue/data | In progress | Open instantly without an account; optional plan and book selection, persist guest data. Secure anonymous device identity and cloud sync are pending; no Google sign-in. |
 | 3 — Reading loop & rewards | In progress (local rewards and session cards implemented) | Start/pause/resume/finish, valid page progress, server-derived XP with caps, scheduled streaks, no duplicate awards; card exports usable PNG. |
 | 4 — Social | Pending | Follow/find and public profile; friends/global weekly/monthly XP and current streak rankings from database; no private captures leak. |
-| 5 — AI experience | Pending | Optional captures review and save, bounded calls, monthly story and shares, sparse and failure states; private by default. |
+| 5 — AI experience | In progress (local UI and private server implemented) | Optional captures review and save, bounded calls, monthly story and shares, sparse and failure states; private by default. |
 | 6 — Validate/release | Pending | Mobile QA, deployment + logged-out mobile-data check, demo mode labelled, real user observations, rubric and hackathon submission links. |
 
 ## Proposed technical architecture

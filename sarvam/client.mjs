@@ -30,12 +30,13 @@ export function makeClient({key = process.env.SARVAM_API_KEY, fetchImpl = fetch,
     try { return await response.json(); } catch { throw new SarvamError("Invalid provider response envelope",undefined,"invalid_provider_envelope"); }
   }
   async function upload(path, file, fields, kind, headers={}) {
-    const type = MIME[extname(file).toLowerCase()];
+    const memory = typeof file === "object" && file !== null;
+    const type = memory ? file.type : MIME[extname(file).toLowerCase()];
     if (!type?.startsWith(kind + "/")) throw new SarvamError("Unsupported sample file type");
-    const size = (await stat(file)).size;
+    const size = memory ? file.bytes?.byteLength : (await stat(file)).size;
     if (!size || size > 8*1024*1024) throw new SarvamError("Sample must be 1 byte to 8 MB");
     const fd = new FormData();
-    fd.append("file",new Blob([await readFile(file)],{type}),basename(file));
+    fd.append("file",new Blob([memory ? file.bytes : await readFile(file)],{type}),memory ? file.name : basename(file));
     for (const [name, value] of Object.entries(fields)) fd.set(name,value);
     return request(path,{method:"POST",body:fd,headers});
   }
@@ -89,3 +90,4 @@ export function extractText(result, partial=false) {
   if (!text) throw new SarvamError("No readable text; retry or skip");
   return {text, partial:partial || result.status==="partially_completed", needsReview:true};
 }
+

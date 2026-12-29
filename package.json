@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && tsc -p convex/tsconfig.json && vite build",
-    "test": "node --test sarvam/*.test.mjs src/*.test.mjs convex/*.test.mjs",
+    "test": "node --test sarvam/*.test.mjs src/*.test.mjs convex/*.test.mjs server/*.test.mjs",
     "sarvam:recap": "node --env-file-if-exists=.env.local sarvam/cli.mjs recap",
     "sarvam:voice": "node --env-file-if-exists=.env.local sarvam/cli.mjs voice",
-    "sarvam:photo": "node --env-file-if-exists=.env.local sarvam/cli.mjs photo"
+    "sarvam:photo": "node --env-file-if-exists=.env.local sarvam/cli.mjs photo",
+    "start": "node --env-file-if-exists=.env.local server/app.mjs"
   },
   "dependencies": {
     "convex": "^1.52.0",

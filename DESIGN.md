@@ -47,3 +47,5 @@ Book cover thumbnails are illustrative in the current high-fi; replace with auth
 Catalogue picker: shared cover-led search on guest onboarding, session setup, and library add. Compact four-column grid on typical phones, three narrow, five at 480px; two-line title, small author, accessible full title, selected-book preview with Change. Manual title only as fallback.
 
 Session card: dark editorial PNG with oversized time, XP and streak, book-cover-led layout and optional goal milestone/pages. Square Post and 9:16 Story formats; exact rendered image is the preview. Explicit share and save actions, placeholder if cover is inaccessible, native sharing only where supported. No private captures are added by default.
+
+Private capture after session card: two tiles for reflection/highlight, explicit transmission action, editable result, private save and return. Wrapped in You: factual month cards and a distinctly labelled fictional example; candidate insights require review/edit/approval before entering the story and saving an image. Public static host shows honest unavailable state.
